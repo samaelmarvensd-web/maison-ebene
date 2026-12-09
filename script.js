@@ -43,12 +43,12 @@ form.addEventListener('submit', (event) => {
   });
 
   if (firstInvalid) {
-    message.textContent = 'Please correct the highlighted fields. To reserve by phone, call +1 (718) 555-0184.';
+    message.textContent = 'Please correct the highlighted fields. No reservation was sent or made.';
     firstInvalid.focus();
     return;
   }
 
-  message.textContent = 'Your details look good. This demo does not send a booking request; please call +1 (718) 555-0184 to confirm your table.';
+  message.textContent = 'Demo validation complete. Your details were not stored or sent, and no reservation was made.';
   form.reset();
   dateInput.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   form.querySelectorAll('[aria-invalid="true"]').forEach((field) => field.removeAttribute('aria-invalid'));
@@ -64,3 +64,11 @@ form.querySelectorAll('input, select').forEach((field) => {
     }
   });
 });
+
+
+const copyrightYear = document.querySelector("#copyright-year");
+if (copyrightYear) {
+  const currentYear = new Date().getFullYear();
+  copyrightYear.textContent = currentYear;
+  copyrightYear.dateTime = String(currentYear);
+}
